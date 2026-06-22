@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Expert Committee Proposal Management System</title>
+
+<link rel="stylesheet" href="style.css">
+<script src="script.js"></script>
+</head>
+
+<body>
+
+<!-- LOGIN PAGE -->
+
+<div id="loginPage">
+
+<div class="login-container">
+
+<h1>Expert Committee Proposal Management System</h1>
+
+<div class="login-box">
+
+<h2>User Login</h2>
+
+<form>
+
+<label>Username</label>
+
+<input type="text" placeholder="Enter Username">
+
+<label>Password</label>
+
+<input type="password" placeholder="Enter Password">
+
+<label>Select Role</label>
+
+<select>
+
+<option>Admin</option>
+
+<option>HOD</option>
+
+<option>Expert Committee</option>
+
+<option>EIC</option>
+
+</select>
+
+<button type="button" onclick="login()">
+
+Login
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- DASHBOARD -->
+
+<div id="dashboard" style="display:none;">
+
+<!-- Sidebar -->
+
+<div class="sidebar">
+
+<h2>ECMS</h2>
+
+<ul>
+
+<li><a href="#">Dashboard</a></li>
+
+<li><a href="#">Proposal Submission</a></li>
+
+<li><a href="#">Proposal List</a></li>
+
+<li><a href="#">HOD Approval</a></li>
+
+<li><a href="#">Expert Committee</a></li>
+
+<li><a href="#">Work Orders</a></li>
+
+<li><a href="#">Reports</a></li>
+
+<li><a href="#">Settings</a></li>
+
+<li><a href="#">Logout</a></li>
+
+</ul>
+
+</div>
+
+<!-- Main Content -->
+
+<div class="main-content">
+
+<header>
+
+<h2>Dashboard</h2>
+
+<div class="profile">
+
+<span>Welcome, Admin</span>
+
+</div>
+
+</header>
+
+<!-- Statistics -->
+
+<section class="dashboard-cards">
+
+<div class="card">
+
+<h3>25</h3>
+
+<p>Total Proposals</p>
+
+</div>
+
+<div class="card">
+
+<h3>18</h3>
+
+<p>Approved</p>
+
+</div>
+
+<div class="card">
+
+<h3>5</h3>
+
+<p>Pending</p>
+
+</div>
+
+<div class="card">
+
+<h3>2</h3>
+
+<p>Rejected</p>
+
+</div>
+
+<div class="card">
+
+<h3>12</h3>
+
+<p>Work Orders Generated</p>
+
+</div>
+
+<div class="card">
+
+<h3>4</h3>
+
+<p>Under Review</p>
+
+</div>
+
+</section>
+<!-- Proposal Submission -->
+
+<section class="proposal-section">
+
+<h2>Submit New Proposal</h2>
+
+<form id="proposalForm">
+
+<label>Proposal ID</label>
+<input type="text" placeholder="Enter Proposal ID">
+
+<label>Project Title</label>
+<input type="text" placeholder="Enter Project Title">
+
+<label>Department</label>
+<select>
+<option>Information Technology</option>
+<option>Mechanical Engineering</option>
+<option>Electrical Engineering</option>
+<option>Civil Engineering</option>
+<option>Production Engineering</option>
+</select>
+
+<label>Project Cost (₹)</label>
+<input type="number" placeholder="Estimated Cost">
+
+<label>Project Duration</label>
+<input type="text" placeholder="Duration">
+
+<label>Project Description</label>
+<textarea placeholder="Enter Project Description"></textarea>
+
+<button type="button" onclick="submitProposal()">
+Submit Proposal
+</button>
+
+</form>
+
+</section>
+
+<!-- Proposal List -->
+
+<section class="proposal-list">
+
+<h2>Proposal List</h2>
+
+<input type="text" placeholder="Search Proposal">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+<th>Project</th>
+<th>Department</th>
+<th>Budget</th>
+<th>Status</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+
+<td>101</td>
+<td>ERP Implementation</td>
+<td>IT</td>
+<td>₹12,00,000</td>
+<td>Pending</td>
+
+</tr>
+
+<tr>
+
+<td>102</td>
+<td>Automation System</td>
+<td>Electrical</td>
+<td>₹18,50,000</td>
+<td>Approved</td>
+
+</tr>
+
+<tr>
+
+<td>103</td>
+<td>Safety Monitoring</td>
+<td>Mechanical</td>
+<td>₹9,75,000</td>
+<td>Rejected</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</section>
+
+<!-- HOD Approval -->
+
+<section class="approval-section">
+
+<h2>HOD Approval</h2>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Proposal ID</th>
+<th>Project Name</th>
+<th>Status</th>
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+
+<td>101</td>
+<td>ERP Implementation</td>
+<td>Pending</td>
+
+<td>
+
+<button onclick="approveProposal()">
+Approve
+</button>
+
+<button onclick="rejectProposal()">
+Reject
+</button>
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</section>
+
+<!-- Expert Committee Review -->
+
+<section class="committee-section">
+
+<h2>Expert Committee Review</h2>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Proposal ID</th>
+<th>Committee Member</th>
+<th>Remarks</th>
+<th>Status</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+
+<td>101</td>
+<td>Committee Member 1</td>
+<td>Technically Feasible</td>
+<td>Recommended</td>
+
+</tr>
+
+<tr>
+
+<td>102</td>
+<td>Committee Member 2</td>
+<td>Need More Information</td>
+<td>Under Review</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</section>
+
+<!-- Work Order Generation -->
+
+<section class="workorder-section">
+
+<h2>Generate Work Order</h2>
+
+<form>
+
+<label>Proposal ID</label>
+<input type="text" placeholder="Proposal ID">
+
+<label>Vendor Name</label>
+<input type="text" placeholder="Vendor Name">
+
+<label>Work Description</label>
+<textarea placeholder="Enter Work Description"></textarea>
+
+<label>Estimated Cost</label>
+<input type="number" placeholder="Amount">
+
+<button type="button">
+Generate Work Order
+</button>
+
+</form>
+
+</section>
+<!-- Reports Section -->
+
+<section class="reports-section">
+
+<h2>Reports & Analytics</h2>
+
+<div class="report-cards">
+
+<div class="report-card">
+<h3>Monthly Reports</h3>
+<p>Generate monthly proposal reports.</p>
+<button>Generate</button>
+</div>
+
+<div class="report-card">
+<h3>Department Reports</h3>
+<p>View department-wise proposal statistics.</p>
+<button>View</button>
+</div>
+
+<div class="report-card">
+<h3>Approval Reports</h3>
+<p>Approved and rejected proposal summary.</p>
+<button>View</button>
+</div>
+
+</div>
+
+</section>
+
+<!-- Notifications -->
+
+<section class="notification-section">
+
+<h2>Recent Notifications</h2>
+
+<ul>
+
+<li>Proposal #101 Approved by HOD</li>
+
+<li>Proposal #102 Sent to Expert Committee</li>
+
+<li>Work Order Generated for Proposal #098</li>
+
+<li>Committee Meeting Scheduled on Monday</li>
+
+<li>Monthly Report Generated Successfully</li>
+
+</ul>
+
+</section>
+
+<!-- User Profile -->
+
+<section class="profile-section">
+
+<h2>User Profile</h2>
+
+<table>
+
+<tr>
+<td>Name</td>
+<td>Admin User</td>
+</tr>
+
+<tr>
+<td>Employee ID</td>
+<td>EMP001</td>
+</tr>
+
+<tr>
+<td>Department</td>
+<td>Information Technology</td>
+</tr>
+
+<tr>
+<td>Email</td>
+<td>admin@example.com</td>
+</tr>
+
+<tr>
+<td>Role</td>
+<td>Administrator</td>
+</tr>
+
+</table>
+
+</section>
+
+<!-- Settings -->
+
+<section class="settings-section">
+
+<h2>Settings</h2>
+
+<form>
+
+<label>Change Password</label>
+
+<input type="password" placeholder="New Password">
+
+<label>Confirm Password</label>
+
+<input type="password" placeholder="Confirm Password">
+
+<button type="button">
+Save Settings
+</button>
+
+</form>
+
+</section>
+
+<!-- Footer -->
+
+<footer>
+
+<p>
+
+© 2026 Expert Committee Proposal Management System
+
+</p>
+
+<p>
+
+Developed by Karri Kausthub Reddy
+
+</p>
+
+</footer>
+
+</div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>

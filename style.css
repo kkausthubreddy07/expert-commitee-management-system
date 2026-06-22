@@ -1,0 +1,272 @@
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI,Arial,sans-serif;
+}
+
+body{
+    background:#f4f7fb;
+    color:#333;
+    line-height:1.5;
+}
+
+a{text-decoration:none;color:inherit;}
+ul{list-style:none;}
+
+#loginPage{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    background:linear-gradient(135deg,#0d47a1,#1976d2,#42a5f5);
+    padding:30px;
+}
+
+.login-container h1{
+    color:#fff;
+    margin-bottom:25px;
+    text-align:center;
+}
+
+.login-box{
+    width:380px;
+    background:#fff;
+    border-radius:12px;
+    padding:30px;
+    box-shadow:0 10px 30px rgba(0,0,0,.2);
+}
+
+.login-box h2{
+    color:#0d47a1;
+    margin-bottom:20px;
+    text-align:center;
+}
+
+.login-box label{
+    display:block;
+    margin:12px 0 6px;
+    font-weight:600;
+}
+
+.login-box input,
+.login-box select,
+textarea{
+    width:100%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:6px;
+    outline:none;
+}
+
+button{
+    cursor:pointer;
+    border:none;
+    border-radius:6px;
+    padding:12px 18px;
+    background:#1976d2;
+    color:#fff;
+    transition:.3s;
+}
+
+button:hover{
+    background:#0d47a1;
+}
+
+#dashboard{
+    display:none;
+}
+
+.sidebar{
+    position:fixed;
+    left:0;
+    top:0;
+    width:250px;
+    height:100vh;
+    background:#0d47a1;
+    color:#fff;
+    overflow:auto;
+}
+
+.sidebar h2{
+    text-align:center;
+    padding:22px;
+    border-bottom:1px solid rgba(255,255,255,.15);
+}
+
+.sidebar li a{
+    display:block;
+    padding:15px 20px;
+}
+
+.sidebar li a:hover{
+    background:#1565c0;
+}
+
+.main-content{
+    margin-left:250px;
+    padding:25px;
+}
+
+header{
+    background:#fff;
+    border-radius:10px;
+    padding:18px 22px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 3px 12px rgba(0,0,0,.08);
+}
+
+.dashboard-cards{
+    margin-top:25px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:#fff;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 3px 10px rgba(0,0,0,.08);
+    text-align:center;
+}
+
+.card h3{
+    color:#1976d2;
+    font-size:36px;
+    margin-bottom:10px;
+}
+
+.proposal-section,
+.proposal-list,
+.approval-section,
+.committee-section,
+.workorder-section,
+.reports-section,
+.profile-section,
+.settings-section,
+.notification-section{
+    background:#fff;
+    margin-top:30px;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 3px 10px rgba(0,0,0,.08);
+}
+
+.proposal-section h2,
+.proposal-list h2,
+.approval-section h2,
+.committee-section h2,
+.workorder-section h2,
+.reports-section h2,
+.profile-section h2,
+.settings-section h2,
+.notification-section h2{
+    color:#0d47a1;
+    margin-bottom:18px;
+}
+
+.proposal-section form,
+.workorder-section form{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+}
+
+.proposal-section button,
+.workorder-section button{
+    grid-column:span 2;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:#1976d2;
+    color:#fff;
+    padding:12px;
+}
+
+td{
+    padding:12px;
+    border-bottom:1px solid #ddd;
+    text-align:center;
+}
+
+tr:hover{
+    background:#f6f8fc;
+}
+
+.report-cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:18px;
+}
+
+.report-card{
+    background:#eef5ff;
+    padding:20px;
+    border-radius:10px;
+    text-align:center;
+}
+
+.notification-section li{
+    margin:10px 0;
+}
+
+footer{
+    margin-top:30px;
+    background:#0d47a1;
+    color:#fff;
+    text-align:center;
+    padding:18px;
+    border-radius:10px 10px 0 0;
+}
+
+@media(max-width:900px){
+    .sidebar{
+        position:relative;
+        width:100%;
+        height:auto;
+    }
+
+    .main-content{
+        margin-left:0;
+    }
+
+    .proposal-section form,
+    .workorder-section form{
+        grid-template-columns:1fr;
+    }
+
+    .proposal-section button,
+    .workorder-section button{
+        grid-column:span 1;
+    }
+
+    header{
+        flex-direction:column;
+        gap:10px;
+    }
+}
+
+@media(max-width:600px){
+    .login-box{
+        width:95%;
+    }
+
+    .dashboard-cards{
+        grid-template-columns:1fr;
+    }
+
+    table{
+        display:block;
+        overflow-x:auto;
+    }
+}
